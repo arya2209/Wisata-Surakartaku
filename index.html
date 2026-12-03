@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#19215a" />
+    <link rel="manifest" href="manifest.json" />
+    <link rel="icon" href="assets/icon-192.png" />
+    <link rel="apple-touch-icon" href="assets/icon-192.png" />
+    <title>Panduan Wisata Surakarta</title>
+    <link rel="stylesheet" href="../www/style.css" />
+  </head>
+  <body>
+    <header class="masthead">
+      <div class="masthead__inner">
+        <h1>Panduan Wisata Surakarta</h1>
+        <p>
+          Keraton, batik, dan kuliner malam Kota Solo. Buka sekali saat ada
+          internet (Wi-Fi hotel, misalnya); setelah itu data dan foto tersimpan
+          di perangkat dan bisa dipakai tanpa kuota. Hanya Google Maps yang
+          butuh internet.
+        </p>
+        <span class="net" id="net" role="status"
+          ><i></i><span id="nettxt"></span
+        ></span>
+      </div>
+    </header>
+
+    <main>
+      <div class="tools">
+        <div class="search">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+            <circle
+              cx="11"
+              cy="11"
+              r="7"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            />
+            <path
+              d="m20 20-4-4"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+            />
+          </svg>
+          <input
+            type="search"
+            id="q"
+            placeholder="Cari tempat, misalnya batik atau taman"
+            aria-label="Cari tempat"
+            autocomplete="off"
+          />
+        </div>
+        <div
+          class="chips"
+          id="chips"
+          role="group"
+          aria-label="Filter kategori"
+        ></div>
+        <div
+          class="chips"
+          id="aksi"
+          role="group"
+          aria-label="Filter tambahan"
+        ></div>
+        <div class="chips" id="rute" role="group" aria-label="Rute sehari">
+          <span class="chips__lbl">Rute sehari:</span>
+        </div>
+        <p class="info" id="info" role="status"></p>
+      </div>
+
+      <div class="layout">
+        <div class="side">
+          <section class="card mapcard" aria-label="Peta wisata">
+            <div class="mapscroll" id="mapscroll">
+              <svg
+                id="map"
+                viewBox="0 0 1000 620"
+                role="group"
+                aria-label="Peta ilustrasi Kota Surakarta"
+              >
+                <g id="base"></g>
+                <g id="pins"></g>
+              </svg>
+            </div>
+            <p class="note">
+              Peta ilustrasi, tidak sesuai skala. Posisi tiap tempat dihitung
+              dari koordinatnya. Untuk navigasi tanpa internet, salin koordinat
+              lalu tempel ke aplikasi peta offline (Google Maps area offline,
+              Organic Maps, dll).
+            </p>
+          </section>
+          <aside class="card detail" id="detail" aria-live="polite"></aside>
+        </div>
+
+        <section class="listing" aria-labelledby="count">
+          <div class="listing__head">
+            <h2 class="listing__count" id="count"></h2>
+            <button type="button" class="btn btn--sm" id="share" hidden>
+              Bagikan daftar
+            </button>
+          </div>
+          <ul class="list" id="list"></ul>
+        </section>
+      </div>
+    </main>
+
+    <footer class="foot">
+      Jam buka dan harga bisa berubah. Status "Buka sekarang" hanyalah perkiraan
+      dari jam buka (WIB). Cek kembali sebelum berkunjung.
+    </footer>
+
+    <script src="../www/data.js"></script>
+
+    <script src="../www/app.js"></script>
+  </body>
+</html>
